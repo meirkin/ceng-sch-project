@@ -1,3 +1,4 @@
+/*
 class LinkedList {
     private static class Node {     //eleman oluşturmak için kullanılan node classı
         int data;
@@ -48,13 +49,12 @@ class LinkedList {
         head = newNode;
     }
 
-    void displayList() {            //listedeki elemanları kontrol etme için kullanılır
-        Node currnNode = head;
-
+    void display() {            //listedeki elemanları kontrol etme için kullanılır
         if(isEmpty()) {
             System.out.println("List is empty!");
             return;
         }
+        Node currnNode = head;
 
         while(currnNode != null) {
             System.out.print(currnNode.data + " ");
@@ -131,13 +131,97 @@ class LinkedList {
         head = null;
     }
 }
+*/
 
+class StackWLinkedList {
+    private static class Node{
+        int data;
+        Node link;
+        Node (int data){
+            this.data = data;
+        }
+    }
 
+    private Node top;
+    
+    //push()
+    void push(int x) {
+        Node newNode = new Node(x);
+        newNode.link = top;
+        top = newNode;
+    }
+
+    //pop()
+    int pop() {
+        if (isEmpty()) {
+            System.out.println("Stack boş olduğu için herhangi bir data silinemedi!");
+            return -1;
+        }
+        int poppedData = top.data;
+        top = top.link;
+        return poppedData;        
+    }
+    //isEmpty()
+    boolean isEmpty() {
+        return top == null;
+    }
+
+    //peek()
+    int peek() {
+        if (!isEmpty()) {
+            return top.data;
+        } else {
+            System.out.println("Stack is emmpty!");
+            return -1;
+        } 
+            
+        
+    }
+    
+    //size()
+    int size() {
+        int counter = 0;
+        Node temp = top;
+        while (temp != null) {
+            counter++;
+            temp = temp.link;
+
+        }
+        return counter;
+    }
+    
+    //display()
+    void display() {        
+        if (isEmpty()) {
+            System.out.println("Stack is empty!");
+            return;
+        }
+        Node temp = top;
+        while (temp != null) {
+            System.out.print(temp.data + " ");
+            temp = temp.link;
+        }
+        System.out.println();
+    }
+
+}
 
 public class ProjectTemplate{
     public static void main(String[] args){
+        StackWLinkedList stack1 = new StackWLinkedList();
 
-        
+        stack1.push(31);
+        stack1.push(2);
+        stack1.push(13);
+        stack1.push(3);
+
+        stack1.display();
+        System.out.println("Stack top: " + stack1.peek());
+        System.out.println("Stack size: " + stack1.size());
+        System.out.println("Silinen değer: " + stack1.pop());
+        stack1.display();
+        System.out.println("Yeni Stack top: " + stack1.peek());
+        System.out.println("Yeni Stack size: " + stack1.size());
       
          
     }
