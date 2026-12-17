@@ -1,5 +1,5 @@
 class LinkedList {
-    private static class Node {
+    private static class Node {     //eleman oluşturmak için kullanılan node classı
         int data;
         Node next;
         Node prev;
@@ -15,12 +15,13 @@ class LinkedList {
     Node head;
 
 
-    boolean isEmpty() {
+    boolean isEmpty() {     //listenin boş olup olmadığını kontrol ediyor
         return head == null;
     }
 
 
-    void add(int data) {
+    void addLast(int data) {        //listeye eleman eklemek için kullanılıyor
+                                //eleman listenin sonuna eklenir 
         Node newNode = new Node(data);
         
         if (isEmpty()) {
@@ -35,8 +36,19 @@ class LinkedList {
         currNode.next = newNode; 
         newNode.prev = currNode;       
     }
+    void addFirst(int data) {
+        Node newNode = new Node(data);
+        if(isEmpty()) {
+            head = newNode;
+            return;
+        }
+        Node currNode = head;
+        newNode.next = currNode;
+        currNode.prev = newNode;
+        head = newNode;
+    }
 
-    void displayList() {
+    void displayList() {            //listedeki elemanları kontrol etme için kullanılır
         Node currnNode = head;
 
         if(isEmpty()) {
@@ -51,7 +63,8 @@ class LinkedList {
         System.out.println();
     }
 
-    void revoke(int data) {
+
+    void revoke(int data) {         //listeden istenilen elemanın çıkarılması için kullanılır
         Node currNode = head;
 
         if(isEmpty()) {
@@ -81,30 +94,42 @@ class LinkedList {
     }
 
     
-    void search(int data) {
-    Node currNode = head;
-    int index = 1;
+    void search(int data) {         //aranan elemanın listede olup olmadığın kontrol etmek için kullanılır
+        Node currNode = head;
+        int index = 1;
 
-    if(isEmpty()) {
-        System.out.println("List is empty!");
+        if(isEmpty()) {
+            System.out.println("List is empty!");
         return;
-    }
+        }
 
-    while(currNode != null && currNode.data != data) {
-        currNode = currNode.next;
-        index++;
-    }
+        while(currNode != null && currNode.data != data) {
+            currNode = currNode.next;
+            index++;
+        }
 
-    if(currNode == null) {
-        System.out.println("The data you want to find is not on the list!");
-        return;
-    }
+        if(currNode == null) {
+            System.out.println("The data you want to find is not on the list!");
+            return;
+        }
 
-    System.out.println("The data: " + data + " is found at index: " + index);
+        System.out.println("The data: " + data + " is found at index: " + index);
     }
     
-    
 
+    public int getCount() {         //listenin eleman sayısını öğrenmek için kullanılır.
+        Node temp = head;           //print fonksiyonu olmadığı için System.out.println();
+        int count = 0;              //içerisinde kullanmak gerekir
+        while(temp != null){
+            count++;
+            temp = temp.next;
+        }
+        return count;
+    }
+
+    void deleteList() {
+        head = null;
+    }
 }
 
 
@@ -112,20 +137,8 @@ class LinkedList {
 public class ProjectTemplate{
     public static void main(String[] args){
 
-        LinkedList liste1 = new LinkedList(); 
-
-        liste1.add(10);
-        liste1.add(8);
-        liste1.add(1);
-        liste1.add(4);
-        liste1.add(578);
-        liste1.add(14);
-        System.out.println("---Your List---");
-        liste1.displayList();
-
-        //deneme1234
-
         
-        
+      
+         
     }
 }
