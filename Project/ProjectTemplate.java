@@ -13,7 +13,7 @@ class LinkedList {
     }
 
 
-    Node head;
+    private Node head;
 
 
     boolean isEmpty() {     //listenin boş olup olmadığını kontrol ediyor
@@ -206,9 +206,9 @@ class Stack {
 
 }
 */
-/*
+
 class Queue {
-    private class Node{
+    private static class Node{
         int data;
         Node next;
         Node(int data) {
@@ -216,17 +216,114 @@ class Queue {
             next = null;
         }
     }
-    Node front, rear;
-    Queu
+    private Node front, rear;
+    
+    //isEmpty()
+    boolean isEmpty() {
+        return front == null && rear == null;
+    }
+
+    //enqueue() //ekleme (en sondan) 
+    void enqueue(int data) {
+        Node newNode = new Node(data);
+        if(rear == null) {      //if queue is empty
+            front = rear = newNode;
+            return;
+        }
+        rear.next = newNode;
+        rear = newNode;
+    }
+    //dequeue() //çıkarma (en baştan)
+    int dequeue() {
+        if (isEmpty()) {
+            System.out.println("Queue is empty.");
+            return -1;
+        }
+        int temp = front.data;
+        front = front.next;
+        if (front == null) {
+            rear = null;
+        }
+        return temp;
+    }
+    //size()
+    int size() {
+        if (isEmpty()) {           
+            return 0;
+        }
+        int count = 0;
+        Node temp = front;
+        while (temp != null) {
+            count++;
+            temp = temp.next;
+        }
+        return count;
+    }
+
+    //display()
+    void display() {
+        if (isEmpty()) {
+            System.out.println("Queue is empty.");
+            return;
+        }
+        Node temp = front;
+        while (temp != null) {
+            System.out.print(temp.data + " ");
+            temp = temp.next;
+        }
+        System.out.println();
+    }
+
+    //getFront()
+    int getFront() {
+        if(isEmpty()) {
+            System.out.println("Queue is empty.");
+            return -1;
+        }
+        return front.data;
+    }
+
+    //getRear()
+    int getRear() {
+        if(isEmpty()) {
+            System.out.println("Queue is empty.");
+            return -1;
+        }
+        return rear.data;
+
+    }
+
+    
 
 
 }
-*/
+
 
 public class ProjectTemplate{
     public static void main(String[] args){
-        
-      
+        Queue sira1 = new Queue();
+
+        sira1.enqueue(10);
+
+        sira1.display();
+
+        sira1.enqueue(11);
+        sira1.enqueue(151);
+        sira1.enqueue(12);
+        sira1.enqueue(31);
+        sira1.enqueue(2);
+        sira1.enqueue(3);
+
+        sira1.display();      
+
+        sira1.dequeue();
+
+        sira1.display();
+        System.out.println("Size of the queue is: " + sira1.size());
+        System.out.println("Front is: " + sira1.getFront());
+        System.out.println("Rear is: " + sira1.getRear());
+
+
          
     }
 }
