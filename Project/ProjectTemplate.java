@@ -132,8 +132,8 @@ class LinkedList {
     }
 }
 */
-
-class StackWLinkedList {
+/*
+class Stack {
     private static class Node{
         int data;
         Node link;
@@ -205,23 +205,27 @@ class StackWLinkedList {
     }
 
 }
+*/
+/*
+class Queue {
+    private class Node{
+        int data;
+        Node next;
+        Node(int data) {
+            this.data = data;
+            next = null;
+        }
+    }
+    Node front, rear;
+    Queu
+
+
+}
+*/
 
 public class ProjectTemplate{
     public static void main(String[] args){
-        StackWLinkedList stack1 = new StackWLinkedList();
-
-        stack1.push(31);
-        stack1.push(2);
-        stack1.push(13);
-        stack1.push(3);
-
-        stack1.display();
-        System.out.println("Stack top: " + stack1.peek());
-        System.out.println("Stack size: " + stack1.size());
-        System.out.println("Silinen değer: " + stack1.pop());
-        stack1.display();
-        System.out.println("Yeni Stack top: " + stack1.peek());
-        System.out.println("Yeni Stack size: " + stack1.size());
+        
       
          
     }
