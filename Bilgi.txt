@@ -1,0 +1,10 @@
+Github linki: https://github.com/meirkin
+Direkt Project link: https://github.com/meirkin/ceng-sch-project
+
+
+Taskların test kodlarına direkt Main.java içerişinden ulaşılabilir.
+
+CinemaGUI.java dosyası sistemin GUI kodlarını barındırıyor.
+Vs code ya da powershell üzerinden açılıp kullanılabilir.
+
+Rapor ve taskların testleri Rapor.pdf dosyasının içerisindedir.

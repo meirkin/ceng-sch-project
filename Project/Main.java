@@ -1,6 +1,6 @@
 public class Main {
     public static void main(String[] args) {
-        /* test for task1
+        
         //--------Test for Task 1--------
 
         System.out.println("=== TASK 1: TICKET RESERVATION LIST ===");
@@ -31,8 +31,8 @@ public class Main {
         // 4. Print the final list
         System.out.println("\n--- Final List (" + ticketList.getCount() + " tickets) ---");
         ticketList.printList();
-        */        
-        /* test for task2
+               
+        
         // --- Test for Task 2 ---
         System.out.println("\n=== TASK 2: SEAT WAITING QUEUE ===");
 
@@ -63,8 +63,8 @@ public class Main {
         // 3. Print the remaining queue
         System.out.println("\n--- Remaining Queue (Size: " + seatQueue.size() + ") ---");
         seatQueue.printQueue();
-        */
-        /* test for task3
+       
+        
         // --- Test for Task 3 ---
         System.out.println("\n=== TASK 3: CANCELLED TICKET STACK ===");
 
@@ -98,8 +98,8 @@ public class Main {
         // 3. Print the remaining stack
         System.out.println("\n--- Remaining Stack (Size: " + cancellationStack.size() + ") ---");
         cancellationStack.printStack();
-        */
-        /* test for task4
+       
+
         // --- Test for Task 4 ---
         System.out.println("\n=== TASK 4: INTEGRATED CINEMA MANAGEMENT SYSTEM ===");
 
@@ -147,6 +147,6 @@ public class Main {
         // 5. Print final system state (tickets sorted by showTime)
         System.out.println("\n--- Final System State ---");
         cinema.printSystemState();
-        */
+       
     }
 }
