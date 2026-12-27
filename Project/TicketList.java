@@ -112,5 +112,14 @@ public class TicketList {
         return count;
     }
 
-    
+    public Ticket[] toArray() {     //this method copies all tickets from the list into an array so we can check or sort them easily without changing the list
+        Ticket[] arr = new Ticket[getCount()];
+        Node currNode = head;
+        int i = 0;
+        while (currNode != null) {
+            arr[i++] = currNode.data;
+            currNode = currNode.next;
+        }
+        return arr;
+    }
 }

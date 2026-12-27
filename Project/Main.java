@@ -1,6 +1,6 @@
 public class Main {
     public static void main(String[] args) {
-        /*
+        /* test for task1
         //--------Test for Task 1--------
 
         System.out.println("=== TASK 1: TICKET RESERVATION LIST ===");
@@ -32,7 +32,7 @@ public class Main {
         System.out.println("\n--- Final List (" + ticketList.getCount() + " tickets) ---");
         ticketList.printList();
         */        
-        /*
+        /* test for task2
         // --- Test for Task 2 ---
         System.out.println("\n=== TASK 2: SEAT WAITING QUEUE ===");
 
@@ -64,7 +64,7 @@ public class Main {
         System.out.println("\n--- Remaining Queue (Size: " + seatQueue.size() + ") ---");
         seatQueue.printQueue();
         */
-        /*
+        /* test for task3
         // --- Test for Task 3 ---
         System.out.println("\n=== TASK 3: CANCELLED TICKET STACK ===");
 
@@ -99,7 +99,54 @@ public class Main {
         System.out.println("\n--- Remaining Stack (Size: " + cancellationStack.size() + ") ---");
         cancellationStack.printStack();
         */
+        /* test for task4
+        // --- Test for Task 4 ---
+        System.out.println("\n=== TASK 4: INTEGRATED CINEMA MANAGEMENT SYSTEM ===");
 
+        CinemaSystem cinema = new CinemaSystem();
 
+        // 1. Add 10 tickets (deliberately unsorted by showTime)
+        cinema.addTicket(new Ticket(101, "Deniz Kaya", "Interstellar", "A12", "21:30"));
+        cinema.addTicket(new Ticket(102, "Mert Demir", "Inception", "B04", "14:15"));
+        cinema.addTicket(new Ticket(103, "Ece Aydin", "Dune: Part Two", "C07", "09:30"));
+        cinema.addTicket(new Ticket(104, "Kerem Yilmaz", "The Matrix", "A05", "18:45"));
+        cinema.addTicket(new Ticket(105, "Selin Arslan", "Oppenheimer", "D11", "11:00"));
+        cinema.addTicket(new Ticket(106, "Emre Sahin", "Interstellar", "B08", "22:15"));
+        cinema.addTicket(new Ticket(107, "Zeynep Ozturk", "Inception", "C03", "16:20"));
+        cinema.addTicket(new Ticket(108, "Burak Celik", "The Dark Knight", "A09", "10:45"));
+        cinema.addTicket(new Ticket(109, "Ayse Yildiz", "Dune: Part Two", "D02", "20:00"));
+        cinema.addTicket(new Ticket(110, "Can Aksoy", "Oppenheimer", "B10", "13:00"));
+
+        // 2. Add 5 seat waiting requests
+        cinema.addSeatRequest(new SeatRequest(201, "Interstellar", 3001L));
+        cinema.addSeatRequest(new SeatRequest(202, "Inception", 3002L));
+        cinema.addSeatRequest(new SeatRequest(203, "Dune: Part Two", 3003L));
+        cinema.addSeatRequest(new SeatRequest(204, "The Matrix", 3004L));
+        cinema.addSeatRequest(new SeatRequest(205, "Oppenheimer", 3005L));
+
+        // 3. Cancel 2 tickets (removes from TicketList, pushes to CancellationStack)
+        System.out.println("\n--- Cancelling 2 Tickets ---");
+        CancellationRecord c1 = cinema.cancelTicket(101);
+        if (c1 != null) {
+            System.out.println("Cancelled -> " + c1);
+        }
+        CancellationRecord c2 = cinema.cancelTicket(104);
+        if (c2 != null) {
+            System.out.println("Cancelled -> " + c2);
+        }
+
+        // 4. Process 4 waiting customers (FIFO)
+        System.out.println("\n--- Processing 4 Waiting Customers ---");
+        for (int i = 0; i < 4; i++) {
+            SeatRequest processed = cinema.processWaitingCustomer();
+            if (processed != null) {
+                System.out.println("Processed -> " + processed);
+            }
+        }
+
+        // 5. Print final system state (tickets sorted by showTime)
+        System.out.println("\n--- Final System State ---");
+        cinema.printSystemState();
+        */
     }
 }

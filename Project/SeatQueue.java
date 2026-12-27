@@ -85,7 +85,23 @@ public class SeatQueue {
         return rear.data;
     }
     */
-    
+    SeatRequest getFront() {
+        if (isEmpty()) {
+            return null;
+        }
+        return front.data;
+    }
+
+    public SeatRequest[] toArray() {        //this method returns all waiting requests as an array without removing them from the queue
+        SeatRequest[] arr = new SeatRequest[size()];
+        Node temp = front;
+        int i = 0;
+        while (temp != null) {
+            arr[i++] = temp.data;
+            temp = temp.next;
+        }
+        return arr;
+    }
 
 
 }

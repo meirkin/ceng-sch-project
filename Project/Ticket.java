@@ -1,7 +1,7 @@
 public class Ticket {
     private int ticketId ;           //id to manage the Tickets
     private String customerName;     //customer's name
-    private String movieName;        //movie name
+    private String movieName;        //holds movie name
     private String seatNumber;       //seat number
     private String showTime;         //time of the show
 

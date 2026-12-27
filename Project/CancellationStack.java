@@ -69,4 +69,15 @@ public class CancellationStack {
         System.out.println();
     }
 
+    public CancellationRecord[] toArray() {         //this method returns all cancellation records as an array from top to bottom without popping(removing) them
+        CancellationRecord[] arr = new CancellationRecord[size()];
+        Node temp = top;
+        int i = 0;
+        while (temp != null) {
+            arr[i++] = temp.data;
+            temp = temp.link;
+        }
+        return arr;
+    }
+
 }
